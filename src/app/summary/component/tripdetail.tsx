@@ -12,9 +12,9 @@ const stages = [
     stats: [
       { label: "Accepted", value: "800" },
       { label: "Rejected", value: "20" },
-      { label: "Pending", value: "40" },
+      { label: "Pending", value: "40" }
     ],
-    position: "top",
+    position: "top"
   },
   {
     id: 2,
@@ -23,9 +23,9 @@ const stages = [
     stats: [
       { label: "Assigned", value: "750" },
       { label: "Unassigned", value: "30" },
-      { label: "Pending", value: "20" },
+      { label: "Pending", value: "20" }
     ],
-    position: "bottom",
+    position: "bottom"
   },
   {
     id: 3,
@@ -35,9 +35,9 @@ const stages = [
       { label: "Arrived at waiting zone", value: "800" },
       { label: "Arrived at facility", value: "20" },
       { label: "Max waiting time", value: "02d:20h" },
-      { label: "Arriving in the next 2 hours", value: "40" },
+      { label: "Arriving in the next 2 hours", value: "40" }
     ],
-    position: "top",
+    position: "top"
   },
   {
     id: 4,
@@ -46,9 +46,9 @@ const stages = [
     stats: [
       { label: "Loaded", value: "680" },
       { label: "Overstay", value: "32" },
-      { label: "Max loading time", value: "02h:20m" },
+      { label: "Max loading time", value: "02h:20m" }
     ],
-    position: "bottom",
+    position: "bottom"
   },
   {
     id: 5,
@@ -57,9 +57,9 @@ const stages = [
     stats: [
       { label: "Departure confirmed", value: "800" },
       { label: "On-time", value: "20" },
-      { label: "Delayed", value: "40" },
+      { label: "Delayed", value: "40" }
     ],
-    position: "top",
+    position: "top"
   },
   {
     id: 6,
@@ -69,9 +69,9 @@ const stages = [
       { label: "Arrived", value: "680" },
       { label: "ETA today", value: "680" },
       { label: "ETA tomorrow", value: "240" },
-      { label: "ETA in the future", value: "100" },
+      { label: "ETA in the future", value: "100" }
     ],
-    position: "bottom",
+    position: "bottom"
   },
   {
     id: 7,
@@ -80,9 +80,9 @@ const stages = [
     stats: [
       { label: "Unloaded", value: "800" },
       { label: "Overstay", value: "20" },
-      { label: "Max unloading time", value: "40" },
+      { label: "Max unloading time", value: "40" }
     ],
-    position: "top",
+    position: "top"
   },
   {
     id: 8,
@@ -90,30 +90,26 @@ const stages = [
     icon: <Truck className="w-5 h-5" />,
     stats: [
       { label: "Vehicles with returnables", value: "12" },
-      { label: "ETA for arrival at brewery today", value: "12" },
+      { label: "ETA for arrival at brewery today", value: "12" }
     ],
-    position: "bottom",
-  },
+    position: "bottom"
+  }
 ];
 
 function StageCard({ stage }: { stage: (typeof stages)[0] }) {
   return (
-    <Card className="w-76 h-76 py-0 flex flex-col rounded-xl shadow-lg overflow-hidden border border-gray-200">
+    <Card className="w-68 h-64 py-0 flex flex-col gap-2 rounded-xl shadow-lg overflow-hidden border border-gray-200">
       {/* Header */}
       <div className="relative bg-black flex flex-col items-center justify-center p-2">
         {/* Yellow Icon Circle */}
         <div className="relative bg-yellow-400 w-12 h-12 rounded-full flex items-center justify-center">
           {stage.icon}
           <span className="absolute -top-1 -right-3">
-            <Badge className="bg-red-500 text-white px-2 py-1 rounded-full text-xs">
-              6
-            </Badge>
+            <Badge className="bg-red-500 text-white px-2 py-1 rounded-full text-xs">6</Badge>
           </span>
         </div>
         {/* Title */}
-        <h2 className="text-white font-semibold mt-2 text-center text-base px-2">
-          {stage.title}
-        </h2>
+        <h2 className="text-white font-semibold  text-center text-base px-2">{stage.title}</h2>
         {/* Yellow underline */}
         <div className="absolute bottom-0 left-0 w-full h-[3px] bg-yellow-400" />
       </div>
@@ -145,19 +141,13 @@ export default function TripDetailsPage() {
   const bottomRow = stages.filter((_, i) => i % 2 === 1); // 1,3,5,7
   return (
     <Card className="flex flex-col  bg-white shadow-2xl mt-4 p-4 gap-0 border-[1px] border-[#D9D9D9] rounded-md">
-      <div className="flex flex-row gap-10 pl-12">
+      <div className="flex flex-row gap-10 ">
         {topRow.map((stage) => (
           <StageCard key={stage.id} stage={stage} />
         ))}
       </div>
       <div className="relative">
-        <svg
-          width="100%"
-          height="220"
-          viewBox="0 0 1480 220"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
+        <svg width="100%" height="220" viewBox="0 0 1480 220" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g clipPath="url(#clip0_389_3804)">
             <path
               d="M-164.447 75.7627C-137.04 87.5087 -54.8176 146.239 -0.00280981 146.239C54.812 146.239 109.627 75.7627 164.442 75.7627C219.256 75.7627 274.071 146.239 328.886 146.239C383.701 146.239 438.516 75.7627 493.331 75.7627C548.145 75.7627 602.96 146.239 657.775 146.239C712.59 146.239 767.405 75.7627 822.219 75.7627C877.034 75.7627 931.849 146.239 986.664 146.239C1041.48 146.239 1096.29 75.7627 1151.11 75.7627C1205.92 75.7627 1260.74 146.239 1315.55 146.239C1370.37 146.239 1452.59 87.5087 1480 75.7627"
@@ -179,7 +169,7 @@ export default function TripDetailsPage() {
           </g>
         </svg>
       </div>
-      <div className="flex flex-row gap-10 justify-end pr-12">
+      <div className="flex flex-row gap-10 justify-end ">
         {bottomRow.map((stage) => (
           <StageCard key={stage.id} stage={stage} />
         ))}
